@@ -2,7 +2,7 @@ schema_version: 1
 
 context:
   name: svg2tikz
-  version: "3.3.6"
+  version: "3.4.0"
   python_min: "3.12"
 
 package:
@@ -11,7 +11,7 @@ package:
 
 source:
   url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/svg2tikz-${{ version }}.tar.gz
-  sha256: c721a2406c0f41dab8aaa4216fbd5aab6d61f7477a08e4dab6c582f214a9a0ae
+  sha256: bb33616b5fa21d628a56962874582ee8c440405c1fb40d6d409e16f128ecc603
 
 build:
   number: 0
@@ -24,20 +24,21 @@ build:
 requirements:
   host:
     - python ${{ python_min }}.*
-    - poetry-core
+    - hatchling
     - pip
   run:
     - python >=${{ python_min }}
     - lxml >=5.1.1
-    - inkex 1.4.0.*
-    - pygobject <=3.50.0
+    - inkex >=1.4.1
 
 tests:
   - python:
       imports:
         - svg2tikz
       pip_check: true
-      python_version: ${{ python_min }}.*
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
   - requirements:
       run:
         - pip
